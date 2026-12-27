@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stepwise — Coding Practice, Hints, Boilerplate &amp; Typing Drills</title>
+  <meta name="description" content="A coding practice companion for LeetCode, CodeChef, Codeforces, CampusTrack, and SmartInterviews — staged hints, fast I/O templates, edge-case testing, complexity analysis, and code typing drills." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a6a4e'/%3E%3Cpolyline points='6 22 13 22 13 16 19 16 19 10 26 10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="view-landing">
+  <!-- GLOBAL NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <button type="button" class="brand-btn" data-nav-view="landing" aria-label="Stepwise Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 17 10 11 16 11 16 5 20 5"></polyline>
+          </svg>
+        </span>
+        <span class="brand-name">Stepwise</span>
+      </button>
+
+      <nav class="nav-links landing-only" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <nav class="app-tabs app-only" aria-label="Workspace tools">
+        <button type="button" class="app-tab active" data-app-tool="tutor">Tutor</button>
+        <button type="button" class="app-tab" data-app-tool="boilerplate">Boilerplate</button>
+        <button type="button" class="app-tab" data-app-tool="typing">Typing Drill</button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <button type="button" class="plan-chip app-only" id="planChipBtn" title="Manage local plan preview">
+        <span class="plan-dot"></span>
+        <span id="planChipText">Trial · 5/5 left</span>
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm landing-only" data-open-tool="tutor">Open Workspace</button>
+      <button type="button" class="btn btn-primary btn-sm landing-only" data-open-tool="tutor">Start 7-Day Trial</button>
+      <button type="button" class="btn btn-secondary btn-sm app-only" id="openPasteModalBtn">+ Paste Problem</button>
+      <button type="button" class="btn btn-ghost btn-sm app-only" data-nav-view="landing">Overview</button>
+    </div>
+  </header>
+
+  <!-- ==================== LANDING VIEW ==================== -->
+  <main id="landingView" class="landing-view">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Built for honest interview &amp; contest prep</p>
+        <h1>Think through problems. Keep every skill you practice.</h1>
+        <p class="hero-lead">
+          Paste any problem from <strong>LeetCode</strong>, <strong>CodeChef</strong>, <strong>Codeforces</strong>, <strong>CampusTrack</strong>, or <strong>SmartInterviews</strong>. Get staged hints, fast I/O templates, real edge-case checks, complexity feedback, and typing drills — without writing answers for you or bypassing checks.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-open-tool="tutor">Launch Practice Tutor →</button>
+          <a href="#pricing" class="btn btn-secondary btn-lg">See Trial &amp; Pro Plans</a>
+        </div>
+        <div class="hero-meta">
+          <span>7-day free trial (5 imports/day)</span>
+          <span>·</span>
+          <span>Pro ₹200 / 30 days</span>
+          <span>·</span>
+          <span>Zero auto-typing or cheating tools</span>
+        </div>
+      </div>
+
+      <div class="hero-demo" aria-label="Interactive staged hint preview">
+        <div class="demo-header">
+          <span class="demo-title">Two Sum · Preview</span>
+          <span class="demo-badge">Stage <span id="demoStageNum">1</span> / 3</span>
+        </div>
+        <p class="demo-problem">Find two distinct indices whose values sum to <code>target</code> with <code>n &lt;= 10^5</code>.</p>
+        <div class="demo-hint-box" id="demoHintBox">
+          <strong>Stage 1 — Key Observation:</strong> At value <code>x</code>, you only ever look for one partner: <code>target - x</code>.
+        </div>
+        <div class="demo-footer">
+          <span class="demo-comp">Target: <code>O(n)</code> time · <code>O(n)</code> space</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="demoNextHintBtn">Next Hint Stage</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="platforms-band">
+      <p class="platforms-label">Works with problem statements pasted from</p>
+      <div class="platform-list">
+        <span>LeetCode</span>
+        <span>CodeChef</span>
+        <span>Codeforces</span>
+        <span>CampusTrack</span>
+        <span>SmartInterviews</span>
+      </div>
+    </section>
+
+    <section id="features" class="section-wrap">
+      <div class="section-head">
+        <h2>Three focused tools in one workspace</h2>
+        <p>Everything you need to read faster, code cleanly, and improve your own typing speed legitimately.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-index">01</span>
+          <h3>Staged Hint Tutor</h3>
+          <p>4-stage Socratic hints (Observation → Data Structure → Approach → Edge Cases), an isolated JavaScript sandbox with hidden &amp; stress cases, and a static Big-O growth analyzer.</p>
+          <button type="button" class="link-btn" data-open-tool="tutor">Open Tutor →</button>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">02</span>
+          <h3>Fast I/O Boilerplate Studio</h3>
+          <p>Generate clean starter skeletons and stdin parsers for JavaScript, Python, C++, and Java — single or multi-test-case (<code>T</code>), arrays, strings, and 2D grids.</p>
+          <button type="button" class="link-btn" data-open-tool="boilerplate">Generate Template →</button>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">03</span>
+          <h3>Code Typing Drills</h3>
+          <p>Build genuine coding speed by typing classic algorithm templates yourself. Tracks live WPM, accuracy, errors, and personal bests saved locally in your browser.</p>
+          <button type="button" class="link-btn" data-open-tool="typing">Start a Drill →</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-wrap pricing-section">
+      <div class="section-head">
+        <h2>Simple pricing for practice</h2>
+        <p>Start with a full 7-day trial. Below you can toggle between Trial and Pro preview modes locally (no payment collected).</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-head">
+            <h3>7-Day Free Trial</h3>
+            <div class="price-amount">₹0 <span>/ 7 days</span></div>
+          </div>
+          <p class="price-desc">Ideal for trying staged hints across your current practice set.</p>
+          <ul class="price-list">
+            <li>Up to <strong>5 imported problems / day</strong></li>
+            <li>All 6 curated DSA problems &amp; edge cases</li>
+            <li>4-stage hints &amp; reflection scratchpad</li>
+            <li>Live JS sandbox &amp; complexity chart</li>
+            <li>Fast I/O boilerplate generator</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-block" data-select-plan="trial">Use Trial Mode</button>
+        </article>
+
+        <article class="price-card featured">
+          <div class="price-head">
+            <div class="price-title-row">
+              <h3>Pro Plan</h3>
+              <span class="badge badge-easy">Popular</span>
+            </div>
+            <div class="price-amount">₹200 <span>/ 30 days</span></div>
+          </div>
+          <p class="price-desc">For daily interview prep and contest seasons across all platforms.</p>
+          <ul class="price-list">
+            <li><strong>Unlimited</strong> imported problems / day</li>
+            <li>Unlimited custom test suites</li>
+            <li>All 4 languages in complexity reviewer</li>
+            <li>All fast I/O &amp; grid boilerplate shapes</li>
+            <li>Full algorithm typing drill library</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" data-select-plan="pro">Preview Pro Mode</button>
+        </article>
+      </div>
+      <p class="pricing-note">Note: This prototype runs locally in your browser. Clicking "Preview Pro Mode" simulates unlimited daily imports without billing or sign-up.</p>
+    </section>
+
+    <section id="faq" class="section-wrap faq-section">
+      <div class="section-head">
+        <h2>Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>How is Stepwise different from an auto-typer?</summary>
+          <p>Auto-typers that type generated answers slowly at 20–25 WPM mainly imitate human typing to bypass activity checks and skip learning. Stepwise never generates full runnable answers and never types into external windows — it teaches the approach, tests your own code against edge cases, generates honest I/O templates, and helps you train your own typing speed.</p>
+        </details>
+        <details>
+          <summary>Which coding platforms are supported?</summary>
+          <p>You can paste problem text and constraints from LeetCode, CodeChef, Codeforces, CampusTrack, SmartInterviews, or any custom sheet. Stepwise extracts size constraints (like <code>n &lt;= 10^5</code>), detects common DSA patterns, and builds 4-stage hints.</p>
+        </details>
+        <details>
+          <summary>Which languages run live vs. static review?</summary>
+          <p>JavaScript executes live inside an isolated Web Worker sandbox (1.5 s timeout) against visible, hidden edge, stress, and custom tests. Python, C++, and Java receive static loop-depth, Big-O, and pitfall analysis right in the browser.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span><strong>Stepwise</strong> — Practice honestly. Learn the pattern.</span>
+      <button type="button" class="link-btn" data-open-tool="tutor">Open Workspace →</button>
+    </footer>
+  </main>
+
+  <!-- ==================== APP WORKSPACE ==================== -->
+  <div id="appView" class="app-view hidden">
+    <!-- TOOL 1: PRACTICE TUTOR -->
+    <section id="toolTutor" class="tool-pane active">
+      <nav class="problem-strip" id="problemStrip" aria-label="Practice problems"></nav>
+      <div class="mobile-view-switch">
+        <button type="button" class="mobile-switch-btn active" data-mobile-pane="left">Problem &amp; Hints</button>
+        <button type="button" class="mobile-switch-btn" data-mobile-pane="right">Code &amp; Checks</button>
+      </div>
+
+      <div class="workbench">
+        <section class="pane pane-left">
+          <div class="pane-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-left-tab="problem">Problem</button>
+            <button type="button" class="tab-btn" data-left-tab="hints">Hints <span class="tab-count" id="hintsCountBadge">0/4</span></button>
+            <button type="button" class="tab-btn" data-left-tab="notes">Scratchpad</button>
+          </div>
+          <div class="pane-body">
+            <div class="tab-panel active" id="panelProblem"></div>
+            <div class="tab-panel" id="panelHints"></div>
+            <div class="tab-panel" id="panelNotes"></div>
+          </div>
+        </section>
+
+        <section class="pane pane-right">
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <select id="langSelect" class="select-input" aria-label="Programming language">
+                <option value="javascript">JavaScript (Live Sandbox)</option>
+                <option value="python">Python (Static Review)</option>
+                <option value="cpp">C++ (Static Review)</option>
+                <option value="java">Java (Static Review)</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetCodeBtn">Reset</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="analyzeBtn">Analyze</button>
+              <button type="button" class="btn btn-primary btn-sm" id="runBtn">▶ Run &amp; Check</button>
+            </div>
+          </div>
+          <div class="editor-shell">
+            <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+            <textarea id="codeEditor" class="code-input" spellcheck="false" autocomplete="off" aria-label="Code editor"></textarea>
+          </div>
+          <div class="editor-statusbar">
+            <span id="editorModeText">Live JS sandbox · 1.5s timeout · Ctrl+Enter to check</span>
+            <span id="editorLinesText">1 line</span>
+          </div>
+          <div class="inspector">
+            <div class="pane-tabs">
+              <button type="button" class="tab-btn active" data-right-tab="tests">Edge Cases <span class="tab-count" id="testsCountBadge">—</span></button>
+              <button type="button" class="tab-btn" data-right-tab="complexity">Complexity <span class="tab-count" id="complexityBadge">—</span></button>
+              <button type="button" class="tab-btn" data-right-tab="custom">Custom Test</button>
+            </div>
+            <div class="inspector-body">
+              <div class="tab-panel active" id="panelTests"></div>
+              <div class="tab-panel" id="panelComplexity"></div>
+              <div class="tab-panel" id="panelCustom"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TOOL 2: BOILERPLATE GENERATOR -->
+    <section id="toolBoilerplate" class="tool-pane">
+      <div class="single-tool-wrap">
+        <div class="tool-head">
+          <h1>Fast I/O Boilerplate Studio</h1>
+          <p>Generate clean stdin/stdout starter templates without writing any problem logic for you.</p>
+        </div>
+        <div class="bp-layout">
+          <div class="bp-controls">
+            <label class="field-label" for="bpPlatform">Platform</label>
+            <select id="bpPlatform" class="select-input full-width">
+              <option value="Codeforces">Codeforces</option>
+              <option value="CodeChef">CodeChef</option>
+              <option value="LeetCode">LeetCode</option>
+              <option value="CampusTrack">CampusTrack</option>
+              <option value="SmartInterviews">SmartInterviews</option>
+            </select>
+
+            <label class="field-label" for="bpLang">Language</label>
+            <select id="bpLang" class="select-input full-width">
+              <option value="cpp">C++ (fast cin/cout)</option>
+              <option value="python">Python (sys.stdin tokens)</option>
+              <option value="java">Java (BufferedReader)</option>
+              <option value="javascript">JavaScript (Node fs)</option>
+            </select>
+
+            <label class="field-label" for="bpShape">Input shape</label>
+            <select id="bpShape" class="select-input full-width">
+              <option value="array">n + integer array</option>
+              <option value="pair-array">n, target + integer array</option>
+              <option value="string">single string</option>
+              <option value="grid">r × c 2D integer grid</option>
+            </select>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="bpMulti" checked />
+              <span>Multiple test cases (<code>T</code> loop)</span>
+            </label>
+
+            <button type="button" class="btn btn-primary btn-block" id="copyBpBtn">Copy Template</button>
+          </div>
+          <div class="bp-output-card">
+            <div class="bp-output-head">
+              <span id="bpMetaLabel">C++ · Codeforces · Multiple test cases</span>
+            </div>
+            <pre class="bp-code" id="bpOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: CODE TYPING DRILL -->
+    <section id="toolTyping" class="tool-pane">
+      <div class="single-tool-wrap">
+        <div class="tool-head">
+          <h1>Code Typing Drill</h1>
+          <p>Train your own speed and accuracy by typing classic DSA templates cleanly from scratch.</p>
+        </div>
+        <div class="typing-toolbar">
+          <select id="typingSnippetSelect" class="select-input" aria-label="Choose snippet"></select>
+          <div class="typing-stats">
+            <div class="stat-pill"><span>WPM</span><strong id="typeWpm">0</strong></div>
+            <div class="stat-pill"><span>Accuracy</span><strong id="typeAcc">100%</strong></div>
+            <div class="stat-pill"><span>Errors</span><strong id="typeErr">0</strong></div>
+            <div class="stat-pill"><span>Best</span><strong id="typeBest">—</strong></div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="typingRestartBtn">Restart</button>
+        </div>
+
+        <div class="typing-card">
+          <div class="typing-target" id="typingTarget" aria-label="Target code snippet"></div>
+          <textarea
+            id="typingInput"
+            class="typing-input"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="Click here and start typing the snippet above (Tab inserts 2 spaces)..."
+            aria-label="Type the code snippet here"
+          ></textarea>
+          <div class="typing-footer">
+            <span id="typingStatus">Timer starts on your first keystroke.</span>
+            <span id="typingProgress">0 / 0 chars</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PASTE PROBLEM MODAL -->
+  <div class="modal-backdrop hidden" id="pasteModal" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="pasteTitle">Import a Problem Statement</h2>
+          <p class="modal-sub">Extracts constraints, detects likely patterns, and builds 4-stage hints — never a full solution.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closePasteBtn" aria-label="Close">✕</button>
+      </div>
+      <form id="pasteForm" class="modal-body">
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="pastePlatform">Source platform</label>
+            <select id="pastePlatform" class="select-input full-width">
+              <option value="LeetCode">LeetCode</option>
+              <option value="CodeChef">CodeChef</option>
+              <option value="Codeforces">Codeforces</option>
+              <option value="CampusTrack">CampusTrack</option>
+              <option value="SmartInterviews">SmartInterviews</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="customTitleInput">Title (optional)</label>
+            <input id="customTitleInput" type="text" class="text-input" placeholder="e.g. Subarray Sum Equals K" />
+          </div>
+        </div>
+        <label class="field-label" for="customProblemInput">Problem statement &amp; constraints</label>
+        <textarea id="customProblemInput" class="text-area" rows="6" placeholder="Paste description and constraints (e.g., 1 <= n <= 10^5)..."></textarea>
+        <div class="quota-inline" id="pasteQuotaNote"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelPasteBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Generate Staged Hints</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PLAN PREVIEW MODAL -->
+  <div class="modal-backdrop hidden" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <div class="modal-card modal-narrow">
+      <div class="modal-header">
+        <h2 id="planModalTitle">Plan Preview (Local Demo)</h2>
+        <button type="button" class="icon-btn" id="closePlanBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-sub" style="margin-bottom:12px;">No payment or account is used in this demo. Switch modes to test the 5/day trial quota vs. unlimited Pro imports.</p>
+        <div class="plan-switch-grid">
+          <button type="button" class="plan-option" data-select-plan="trial" id="optTrial">
+            <strong>7-Day Trial (₹0)</strong>
+            <span>5 imported problems / day</span>
+          </button>
+          <button type="button" class="plan-option" data-select-plan="pro" id="optPro">
+            <strong>Pro (₹200 / 30 days)</strong>
+            <span>Unlimited imports / day</span>
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetQuotaBtn">Reset Daily Counter</button>
+          <button type="button" class="btn btn-primary btn-sm" id="donePlanBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
